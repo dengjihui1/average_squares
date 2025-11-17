@@ -60,13 +60,23 @@ if __name__ == "__main__":
         help="List of numbers whose squares will be averaged",
     )
 
+    parser.add_argument(
+        "--weights",
+        nargs="+",
+        help="Optional weights for each number",
+        default=None,
+    )
+
     args = parser.parse_args()
 
     # convert strings to numbers
     numbers = convert_numbers(args.numbers)
 
     # constant weights (None = default weight 1)
-    weights = None
+    if args.weights is None:
+        weights = None
+    else:
+        weights = convert_numbers(args.weights)
 
     # compute result
     result = average_of_squares(numbers, weights)
