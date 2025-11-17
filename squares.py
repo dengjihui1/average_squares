@@ -55,28 +55,27 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description="Compute average of squares.")
     parser.add_argument(
-        "numbers",
-        nargs="+",
-        help="List of numbers whose squares will be averaged",
+        "numbers_file",
+        help="Text file with a single row of numbers"
     )
 
     parser.add_argument(
         "--weights",
-        nargs="+",
-        help="Optional weights for each number",
-        default=None,
+        dest="weights_file",
+        help="Text file with a single row of weights (optional)",
+        default=None
     )
 
     args = parser.parse_args()
 
     # convert strings to numbers
-    numbers = convert_numbers(args.numbers)
+    numbers = read_numbers_from_file(args.numbers_file)
 
     # constant weights (None = default weight 1)
     if args.weights is None:
         weights = None
     else:
-        weights = convert_numbers(args.weights)
+        weights = read_numbers_from_file(args.weights_file)
 
     # compute result
     result = average_of_squares(numbers, weights)
