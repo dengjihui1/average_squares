@@ -3,10 +3,10 @@
 
 def average_of_squares(list_of_numbers, list_of_weights=None):
     """ Return the weighted average of a list of values.
-    
+
     By default, all values are equally weighted, but this can be changed
     by the list_of_weights argument.
-    
+
     Example:
     --------
     >>> average_of_squares([1, 2, 4])
@@ -34,7 +34,7 @@ def average_of_squares(list_of_numbers, list_of_weights=None):
 
 def convert_numbers(list_of_strings):
     """Convert a list of strings into numbers, ignoring whitespace.
-    
+
     Example:
     --------
     >>> convert_numbers(["4", " 8 ", "15 16", " 23    42 "])
@@ -51,12 +51,24 @@ def convert_numbers(list_of_strings):
 
 
 if __name__ == "__main__":
-    numbers_strings = ["1","2","4"]
-    weight_strings = ["1","1","1"]        
-    
-    numbers = convert_numbers(numbers_strings)
-    weights = convert_numbers(weight_strings)
-    
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Compute average of squares.")
+    parser.add_argument(
+        "numbers",
+        nargs="+",
+        help="List of numbers whose squares will be averaged",
+    )
+
+    args = parser.parse_args()
+
+    # convert strings to numbers
+    numbers = convert_numbers(args.numbers)
+
+    # constant weights (None = default weight 1)
+    weights = None
+
+    # compute result
     result = average_of_squares(numbers, weights)
-    
+
     print(result)
